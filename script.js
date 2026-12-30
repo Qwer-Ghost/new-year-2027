@@ -341,10 +341,12 @@ function playEntranceAnimation() {
 
 replayBtn.addEventListener('click', playEntranceAnimation);
 
-window.onload = function () {
+// Стартуємо анімацію одразу, не чекаючи завантаження фотографій
+document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(animate);
     playEntranceAnimation();
-};
+});
+
 /* =========================================================
  * 5. ФОТО ГАЛЕРЕЯ ЗА 2026 РІК (додавайте свої файли в папку photos/)
  * ========================================================= */
@@ -376,7 +378,6 @@ const GALLERY_PHOTOS = [
     { src: 'photos/photo0.jpg', caption: 'Текст' },
     { src: 'photos/photo0.jpg', caption: 'Текст' },
     { src: 'photos/photo0.jpg', caption: 'Текст' }
-
 ];
 
 const galleryBtn = document.getElementById('gallery-btn');
@@ -401,7 +402,7 @@ function renderGallery() {
         card.className = 'gallery-item';
         card.innerHTML = `
             <div class="gallery-thumb">
-                <img src="${photo.src}" alt="${photo.caption}" decoding="async"
+                <img src="${photo.src}" alt="${photo.caption}" loading="lazy" decoding="async"
                     onerror="this.parentElement.classList.add('img-missing'); this.style.display='none';" />
                 <span class="missing-label">Додайте файл:<br>${photo.src}</span>
             </div>
