@@ -354,7 +354,7 @@ const GALLERY_PHOTOS = [
     { src: 'photos/photo3.png', caption: 'Трійка фото' },
     { src: 'photos/photo4.png', caption: 'Це день, коли ми були на території' },
     { src: 'photos/photo5.jpg', caption: 'Нуу тут, ти просто бос)' },
-    { src: 'photos/photo3.jpg', caption: 'Літня подорож 2026' },
+    { src: 'photos/photo6.jpg', caption: 'Тут сумуєш, дивлячись в телефон' },
     { src: 'photos/photo3.jpg', caption: 'Літня подорож 2026' },
     { src: 'photos/photo4.jpg', caption: 'Осінній настрій' }
 ];
