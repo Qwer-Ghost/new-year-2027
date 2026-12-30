@@ -342,8 +342,8 @@ function playEntranceAnimation() {
         }, 180);
 
         setTimeout(() => {
-            typeText(GREETING_TEXT, 26);
-        }, 1100);
+            typeText(GREETING_TEXT, 60);
+        }, 1500);
     });
 }
 
