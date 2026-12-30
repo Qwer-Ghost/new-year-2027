@@ -19,8 +19,15 @@
     <canvas id="fireworks-canvas"></canvas>
     <div class="vignette"></div>
 
-    <!-- Single Minimalist Replay Control -->
-    <div class="fixed top-4 right-4 z-30 sm:top-6 sm:right-6">
+    <!-- Top Right Controls -->
+    <div class="fixed top-4 right-4 z-30 sm:top-6 sm:right-6 flex items-center gap-2">
+        <button id="gallery-btn" class="replay-btn flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm text-amber-100/95 shadow-lg" title="Фото за 2026 рік">
+            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+            </svg>
+            <span>Галерея</span>
+        </button>
+
         <button id="replay-btn" class="replay-btn flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm text-amber-100/95 shadow-lg" title="Почати анімацію спочатку">
             <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
@@ -60,7 +67,27 @@
             Натисніть будь-де на екрані, щоб запустити салют ✨
         </p>
     </main>
+    <!-- Gallery Modal -->
+    <div id="gallery-modal" class="gallery-modal" aria-hidden="true">
+        <div class="gallery-dialog">
+            <div class="gallery-header">
+                <h2 class="font-script text-3xl sm:text-4xl gold-shimmer">Спогади 2026 року</h2>
+                <button id="close-gallery-btn" class="gallery-close" type="button" aria-label="Закрити">&times;</button>
+            </div>
+            <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+    </div>
 
+    <!-- Fullscreen Lightbox -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Закрити">&times;</button>
+        <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Попереднє">&lsaquo;</button>
+        <figure class="lightbox-figure">
+            <img id="lightbox-img" src="" alt="">
+            <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+        <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Наступне">&rsaquo;</button>
+    </div>
     <!-- Ваша логіка та анімації -->
     <script src="script.js"></script>
 </body>

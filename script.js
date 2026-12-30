@@ -345,3 +345,110 @@ window.onload = function () {
     requestAnimationFrame(animate);
     playEntranceAnimation();
 };
+/* =========================================================
+ * 5. ФОТО ГАЛЕРЕЯ ЗА 2026 РІК (додавайте свої файли в папку photos/)
+ * ========================================================= */
+const GALLERY_PHOTOS = [
+    { src: 'photos/photo1.png', caption: 'Зимовий вечір 2026' },
+    { src: 'photos/photo2.jpg', caption: 'Тепла зустріч із друзями' },
+    { src: 'photos/photo3.jpg', caption: 'Літня подорож 2026' },
+    { src: 'photos/photo3.jpg', caption: 'Літня подорож 2026' },
+    { src: 'photos/photo4.jpg', caption: 'Осінній настрій' }
+];
+
+const galleryBtn = document.getElementById('gallery-btn');
+const galleryModal = document.getElementById('gallery-modal');
+const closeGalleryBtn = document.getElementById('close-gallery-btn');
+const galleryGrid = document.getElementById('gallery-grid');
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxClose = document.getElementById('lightbox-close');
+const lightboxPrev = document.getElementById('lightbox-prev');
+const lightboxNext = document.getElementById('lightbox-next');
+
+let currentPhotoIndex = 0;
+
+function renderGallery() {
+    galleryGrid.innerHTML = '';
+    GALLERY_PHOTOS.forEach((photo, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'gallery-item';
+        card.innerHTML = `
+            <div class="gallery-thumb">
+                <img src="${photo.src}" alt="${photo.caption}" loading="lazy"
+                     onerror="this.parentElement.classList.add('img-missing'); this.style.display='none';" />
+                <span class="missing-label">Додайте файл:<br>${photo.src}</span>
+            </div>
+            <span class="gallery-caption">${photo.caption}</span>
+        `;
+        card.addEventListener('click', () => openLightbox(index));
+        galleryGrid.appendChild(card);
+    });
+}
+
+function openGallery() {
+    galleryModal.classList.add('open');
+    galleryModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeGallery() {
+    galleryModal.classList.remove('open');
+    galleryModal.setAttribute('aria-hidden', 'true');
+}
+
+function openLightbox(index) {
+    currentPhotoIndex = index;
+    updateLightbox();
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+}
+
+function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+}
+
+function updateLightbox() {
+    const photo = GALLERY_PHOTOS[currentPhotoIndex];
+    lightboxImg.src = photo.src;
+    lightboxImg.alt = photo.caption;
+    lightboxCaption.textContent = photo.caption;
+}
+
+function showNext() {
+    currentPhotoIndex = (currentPhotoIndex + 1) % GALLERY_PHOTOS.length;
+    updateLightbox();
+}
+
+function showPrev() {
+    currentPhotoIndex = (currentPhotoIndex - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
+    updateLightbox();
+}
+
+galleryBtn.addEventListener('click', openGallery);
+closeGalleryBtn.addEventListener('click', closeGallery);
+galleryModal.addEventListener('click', (e) => {
+    if (e.target === galleryModal) closeGallery();
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+lightboxNext.addEventListener('click', showNext);
+lightboxPrev.addEventListener('click', showPrev);
+lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+});
+
+window.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') showNext();
+        if (e.key === 'ArrowLeft') showPrev();
+    } else if (galleryModal.classList.contains('open') && e.key === 'Escape') {
+        closeGallery();
+    }
+});
+
+renderGallery();
