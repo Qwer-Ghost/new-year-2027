@@ -356,8 +356,21 @@ const GALLERY_PHOTOS = [
     { src: 'photos/photo5.jpg', caption: 'Нуу тут, ти просто бос)' },
     { src: 'photos/photo6.jpg', caption: 'Тут сумуєш, дивлячись в телефон' },
     { src: 'photos/photo7.jpg', caption: 'Розслабитись також потрібно' },
-    { src: 'photos/photo7.jpg', caption: 'Розслабитись також потрібно' },
     { src: 'photos/photo8.jpg', caption: 'Це щоб не казали що ти не працюєш' },
+    { src: 'photos/photo9.jpg', caption: 'День вишиванки' },
+    { src: 'photos/photo10.jpg', caption: 'Тут ти просто подарунок' },
+    { src: 'photos/photo11.jpg', caption: 'Даруєш радість дітям' },
+    { src: 'photos/photo12.jpg', caption: 'Чудовисько і красуня' },
+    { src: 'photos/photo13.jpg', caption: 'Це коли хтось близький написав' },
+    { src: 'photos/photo14.jpg', caption: 'Ненавиджу коли хтось так з тобою' },
+    { src: 'photos/photo15.jpg', caption: 'І папери пиши, і клумбу греби' },
+    { src: 'photos/photo16.jpg', caption: 'Дивишся в бік ПБ' },
+    { src: 'photos/photo17.jpg', caption: 'Коли багато роботи' },
+    { src: 'photos/photo18.jpg', caption: 'Не тільки землю підворошувати' },
+    { src: 'photos/photo19.jpg', caption: 'Випадкові ноги...' },
+    { src: 'photos/photo20.jpg', caption: 'Твоя посмішка це щось' },
+    { src: 'photos/photo21.jpg', caption: 'А це ще літом' },
+    { src: 'photos/photo0.jpg', caption: 'Текст' },
     { src: 'photos/photo0.jpg', caption: 'Текст' },
     { src: 'photos/photo0.jpg', caption: 'Текст' },
     { src: 'photos/photo0.jpg', caption: 'Текст' },
@@ -388,8 +401,8 @@ function renderGallery() {
         card.className = 'gallery-item';
         card.innerHTML = `
             <div class="gallery-thumb">
-                <img src="${photo.src}" alt="${photo.caption}" loading="lazy"
-                     onerror="this.parentElement.classList.add('img-missing'); this.style.display='none';" />
+                <img src="${photo.src}" alt="${photo.caption}" decoding="async"
+                    onerror="this.parentElement.classList.add('img-missing'); this.style.display='none';" />
                 <span class="missing-label">Додайте файл:<br>${photo.src}</span>
             </div>
             <span class="gallery-caption">${photo.caption}</span>
