@@ -1,0 +1,347 @@
+/* =========================================================
+ * 1. ВАШ ТЕКСТ ПРИВІТАННЯ (редагуйте прямо тут)
+ * ========================================================= */
+const GREETING_TEXT = `Тут є ваше особливе привітання...
+
+Нехай 2027 рік принесе мир, затишок, здійснення найзаповітніших мрій та море щирих усмішок!`;
+
+/* =========================================================
+ * 2. НАЛАШТУВАННЯ ОПТИМІЗОВАНОГО CANVAS (60–144 FPS)
+ * ========================================================= */
+const canvas = document.getElementById('fireworks-canvas');
+const ctx = canvas.getContext('2d', { alpha: false });
+
+let width = window.innerWidth;
+let height = window.innerHeight;
+// Обмежуємо DPR до 1.0 для максимальної швидкодії навіть при масштабі Windows 125%
+const DPR = 1.0;
+
+function resizeCanvas() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * DPR);
+    canvas.height = Math.floor(height * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+const PALETTES = [
+    ['#ffd97d', '#fff3c4', '#f4a261'], // Gold & Champagne
+    ['#ff7597', '#ffb3c6', '#ffe5ec'], // Warm Rose
+    ['#64dfdf', '#a8f9ff', '#e0fbfc'], // Cyan
+    ['#e07be0', '#f7b2f7', '#ffe3b3'], // Magenta & Gold
+    ['#f8e4a0', '#ff9e80', '#ffffff'], // Champagne Peach
+];
+
+// Обмеження максимальної кількості частинок для стабільного FPS
+const MAX_SPARKS = 420;
+const STAR_COUNT = 55;
+const BOKEH_COUNT = 24;
+
+// Легкі зірки на фоні
+const stars = Array.from({ length: STAR_COUNT }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height * 0.85,
+    size: Math.random() * 1.4 + 0.5,
+    phase: Math.random() * Math.PI * 2,
+    speed: Math.random() * 0.02 + 0.008
+}));
+
+// Легкі золоті боке (без radialGradient у кожному кадрі — 2 накладені кола)
+class Bokeh {
+    constructor() {
+        this.reset(true);
+    }
+    reset(randomY = false) {
+        this.x = Math.random() * width;
+        this.y = randomY ? Math.random() * height : height + 15;
+        this.r = Math.random() * 3.5 + 1.5;
+        this.vy = -(Math.random() * 0.35 + 0.12);
+        this.vx = (Math.random() - 0.5) * 0.22;
+        this.alpha = Math.random() * 0.22 + 0.08;
+        this.phase = Math.random() * Math.PI * 2;
+        this.isGold = Math.random() > 0.25;
+    }
+    update(dt) {
+        this.y += this.vy * dt;
+        this.x += (this.vx + Math.sin(this.phase) * 0.12) * dt;
+        this.phase += 0.015 * dt;
+        if (this.y < -20 || this.x < -20 || this.x > width + 20) {
+            this.reset(false);
+        }
+    }
+    draw() {
+        const rgb = this.isGold ? '255, 222, 145' : '255, 190, 210';
+        ctx.fillStyle = `rgba(${rgb}, ${this.alpha * 0.38})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(${rgb}, ${this.alpha})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+const bokehList = Array.from({ length: BOKEH_COUNT }, () => new Bokeh());
+const rockets = [];
+const sparks = [];
+
+// Ракета салюту
+class Rocket {
+    constructor(targetX, targetY) {
+        this.x = targetX !== undefined ? targetX + (Math.random() - 0.5) * 50 : Math.random() * (width * 0.78) + width * 0.11;
+        this.y = height + 8;
+        this.tx = targetX !== undefined ? targetX : this.x + (Math.random() - 0.5) * 120;
+        this.ty = targetY !== undefined ? targetY : Math.random() * (height * 0.38) + height * 0.12;
+
+        const dist = Math.hypot(this.tx - this.x, this.ty - this.y);
+        const speed = Math.min(Math.max(dist / 36, 11), 17);
+        const angle = Math.atan2(this.ty - this.y, this.tx - this.x);
+
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.palette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+        this.exploded = false;
+    }
+
+    update(dt) {
+        this.x += this.vx * dt;
+        this.y += this.vy * dt;
+        this.vy += 0.08 * dt;
+
+        if (this.vy >= -0.8 || this.y <= this.ty) {
+            this.explode();
+            this.exploded = true;
+        }
+    }
+
+    draw() {
+        ctx.fillStyle = 'rgba(255, 240, 195, 0.9)';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    explode() {
+        const available = MAX_SPARKS - sparks.length;
+        if (available <= 0) return;
+
+        const count = Math.min(Math.floor(Math.random() * 28) + 46, available);
+        const isRing = Math.random() < 0.25;
+
+        for (let i = 0; i < count; i++) {
+            const angle = isRing
+                ? (Math.PI * 2 * i) / count
+                : Math.random() * Math.PI * 2;
+            const speed = isRing
+                ? 3.6 + Math.random() * 0.6
+                : Math.pow(Math.random(), 0.65) * 5.2 + 0.9;
+
+            const color = this.palette[i % this.palette.length];
+            sparks.push(new Spark(this.x, this.y, Math.cos(angle) * speed, Math.sin(angle) * speed, color));
+        }
+    }
+}
+
+// Іскра салюту (БЕЗ shadowBlur — легке світіння через globalCompositeOperation = 'lighter')
+class Spark {
+    constructor(x, y, vx, vy, color) {
+        this.x = x;
+        this.y = y;
+        this.prevX = x;
+        this.prevY = y;
+        this.vx = vx;
+        this.vy = vy;
+        this.color = color;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.013 + 0.009;
+        this.size = Math.random() * 1.8 + 1.0;
+    }
+
+    update(dt) {
+        this.prevX = this.x;
+        this.prevY = this.y;
+
+        const drag = Math.pow(0.965, dt);
+        this.vx *= drag;
+        this.vy *= drag;
+        this.vy += 0.055 * dt;
+
+        this.x += this.vx * dt;
+        this.y += this.vy * dt;
+        this.alpha -= this.decay * dt;
+    }
+
+    draw() {
+        if (this.alpha <= 0) return;
+
+        // Короткий яскравий шлейф
+        ctx.globalAlpha = this.alpha * 0.6;
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = this.size;
+        ctx.beginPath();
+        ctx.moveTo(this.prevX, this.prevY);
+        ctx.lineTo(this.x, this.y);
+        ctx.stroke();
+
+        // Зовнішнє м'яке світіння (імітація glow без shadowBlur)
+        ctx.globalAlpha = this.alpha * 0.3;
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Яскраве ядро іскри
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function launchFireworkAt(x, y) {
+    if (rockets.length < 8) {
+        rockets.push(new Rocket(x, y));
+    }
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+    launchFireworkAt(e.clientX, e.clientY);
+    const hint = document.getElementById('tap-hint');
+    if (hint) hint.style.opacity = '0';
+});
+
+/* =========================================================
+ * 3. ЦИКЛ АНІМАЦІЇ (незалежний від частоти монітора 60/144 Hz)
+ * ========================================================= */
+let lastTime = 0;
+let autoLaunchTimer = 0;
+
+function animate(timestamp) {
+    if (!lastTime) lastTime = timestamp;
+    const rawDt = (timestamp - lastTime) / 16.666;
+    const dt = Math.min(Math.max(rawDt, 0.25), 2.5);
+    lastTime = timestamp;
+
+    // Напівпрозорий фон для плавного сліду (дуже легка операція)
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(8, 9, 20, 0.24)';
+    ctx.fillRect(0, 0, width, height);
+
+    // Зірки
+    for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.phase += s.speed * dt;
+        const a = 0.22 + 0.42 * Math.abs(Math.sin(s.phase));
+        ctx.fillStyle = `rgba(255, 245, 220, ${a})`;
+        ctx.fillRect(s.x, s.y, s.size, s.size);
+    }
+
+    // Боке
+    for (let i = 0; i < bokehList.length; i++) {
+        bokehList[i].update(dt);
+        bokehList[i].draw();
+    }
+
+    // Автоматичний запуск салютів
+    autoLaunchTimer += dt;
+    if (autoLaunchTimer > 52) {
+        autoLaunchTimer = 0;
+        launchFireworkAt();
+        if (Math.random() < 0.35) {
+            setTimeout(() => launchFireworkAt(), 240);
+        }
+    }
+
+    // Ракети
+    for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+        r.update(dt);
+        r.draw();
+        if (r.exploded) {
+            rockets.splice(i, 1);
+        }
+    }
+
+    // Іскри (один загальний режим змішування 'lighter' для всіх частинок)
+    if (sparks.length > 0) {
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = sparks.length - 1; i >= 0; i--) {
+            const sp = sparks[i];
+            sp.update(dt);
+            sp.draw();
+            if (sp.alpha <= 0) {
+                sparks.splice(i, 1);
+            }
+        }
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+    }
+
+    requestAnimationFrame(animate);
+}
+
+/* =========================================================
+ * 4. АНІМАЦІЯ ПОЯВИ ТЕКСТУ ТА КНОПКА «СПОЧАТКУ»
+ * ========================================================= */
+const animElements = [
+    document.getElementById('anim-ornament'),
+    document.getElementById('anim-title'),
+    document.getElementById('anim-year'),
+    document.getElementById('anim-card')
+];
+const greetingEl = document.getElementById('greeting-text');
+const replayBtn = document.getElementById('replay-btn');
+let typingTimer = null;
+
+function typeText(text, speed = 28) {
+    clearInterval(typingTimer);
+    greetingEl.textContent = '';
+    greetingEl.classList.add('typing-cursor');
+
+    let idx = 0;
+    typingTimer = setInterval(() => {
+        if (idx < text.length) {
+            greetingEl.textContent += text.charAt(idx);
+            idx++;
+        } else {
+            clearInterval(typingTimer);
+            setTimeout(() => greetingEl.classList.remove('typing-cursor'), 1000);
+        }
+    }, speed);
+}
+
+function playEntranceAnimation() {
+    clearInterval(typingTimer);
+    greetingEl.textContent = '';
+    greetingEl.classList.remove('typing-cursor');
+
+    animElements.forEach(el => {
+        el.classList.remove('reveal-active');
+        el.classList.add('reveal-hidden');
+    });
+
+    requestAnimationFrame(() => {
+        setTimeout(() => {
+            animElements.forEach(el => el.classList.add('reveal-active'));
+            launchFireworkAt(width * 0.28, height * 0.28);
+            setTimeout(() => launchFireworkAt(width * 0.72, height * 0.25), 260);
+        }, 180);
+
+        setTimeout(() => {
+            typeText(GREETING_TEXT, 26);
+        }, 1100);
+    });
+}
+
+replayBtn.addEventListener('click', playEntranceAnimation);
+
+window.onload = function () {
+    requestAnimationFrame(animate);
+    playEntranceAnimation();
+};
