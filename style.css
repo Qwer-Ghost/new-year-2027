@@ -47,12 +47,12 @@ html, body {
 /* Golden shimmer text animation (transform/background-position only) */
 .gold-shimmer {
     background: linear-gradient(
-        110deg,
-        #c99b3b 0%,
-        #f8e4a0 28%,
-        #ffffff 45%,
-        #f3c969 62%,
-        #b8862b 100%
+            110deg,
+            #c99b3b 0%,
+            #f8e4a0 28%,
+            #ffffff 45%,
+            #f3c969 62%,
+            #b8862b 100%
     );
     background-size: 220% auto;
     -webkit-background-clip: text;
@@ -78,7 +78,7 @@ html, body {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
     transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .delay-1 { transition-delay: 0.1s; }
@@ -101,7 +101,7 @@ html, body {
     background: linear-gradient(145deg, rgba(16, 18, 32, 0.78), rgba(9, 10, 20, 0.72));
     border: 1px solid rgba(248, 228, 160, 0.28);
     box-shadow: 0 18px 42px rgba(0, 0, 0, 0.52),
-                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* Minimalist replay button (NO backdrop-filter: blur) */
@@ -133,6 +133,7 @@ html, body {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
 }
+
 /* =========================================================
  * GALLERY MODAL & LIGHTBOX (GPU-friendly, no heavy blur)
  * ========================================================= */
@@ -168,6 +169,7 @@ html, body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-shrink: 0;
     padding: 14px 20px;
     border-bottom: 1px solid rgba(248, 228, 160, 0.16);
 }
@@ -189,29 +191,32 @@ html, body {
 }
 
 .gallery-grid {
+    min-height: 0;
+    flex: 1 1 auto;
     padding: 16px;
     overflow-y: auto;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-auto-rows: max-content;
     gap: 14px;
+    align-content: start;
 }
 
 .gallery-item {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    padding: 0;
     border: 1px solid rgba(248, 228, 160, 0.18);
     border-radius: 14px;
-    background: rgba(20, 24, 46, 0.8);
-    overflow: hidden;
+    background: rgba(20, 24, 46, 0.85);
     cursor: pointer;
     text-align: center;
     color: #fef3c7;
     transition: transform 0.16s ease, border-color 0.2s ease;
 }
-.gallery-caption {
-    display: block;
-    padding: 10px 12px;
-    font-size: 0.86rem;
-    text-align: center;
-}
+
 .gallery-item:hover {
     transform: translateY(-2px);
     border-color: rgba(248, 228, 160, 0.6);
@@ -219,6 +224,7 @@ html, body {
 
 .gallery-thumb {
     position: relative;
+    flex-shrink: 0;
     width: 100%;
     aspect-ratio: 4 / 3;
     background: #141933;
@@ -226,6 +232,7 @@ html, body {
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    border-radius: 13px 13px 0 0;
 }
 
 .gallery-thumb img {
@@ -249,8 +256,14 @@ html, body {
 
 .gallery-caption {
     display: block;
+    width: 100%;
     padding: 10px 12px;
     font-size: 0.86rem;
+    line-height: 1.35;
+    text-align: center;
+    color: #fef3c7;
+    word-wrap: break-word;
+    white-space: normal;
 }
 
 /* Lightbox */
