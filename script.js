@@ -355,8 +355,15 @@ const GALLERY_PHOTOS = [
     { src: 'photos/photo4.png', caption: 'Це день, коли ми були на території' },
     { src: 'photos/photo5.jpg', caption: 'Нуу тут, ти просто бос)' },
     { src: 'photos/photo6.jpg', caption: 'Тут сумуєш, дивлячись в телефон' },
-    { src: 'photos/photo3.jpg', caption: 'Літня подорож 2026' },
-    { src: 'photos/photo4.jpg', caption: 'Осінній настрій' }
+    { src: 'photos/photo7.jpg', caption: 'Розслабитись також потрібно' },
+    { src: 'photos/photo7.jpg', caption: 'Розслабитись також потрібно' },
+    { src: 'photos/photo8.jpg', caption: 'Це щоб не казали що ти не працюєш' },
+    { src: 'photos/photo0.jpg', caption: 'Текст' },
+    { src: 'photos/photo0.jpg', caption: 'Текст' },
+    { src: 'photos/photo0.jpg', caption: 'Текст' },
+    { src: 'photos/photo0.jpg', caption: 'Текст' },
+    { src: 'photos/photo0.jpg', caption: 'Текст' }
+
 ];
 
 const galleryBtn = document.getElementById('gallery-btn');
