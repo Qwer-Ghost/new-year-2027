@@ -400,19 +400,31 @@ function renderGallery() {
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'gallery-item';
+        const loadingAttr = index < 6 ? 'eager' : 'lazy';
+        const priorityAttr = index < 6 ? 'fetchpriority="high"' : '';
+
         card.innerHTML = `
-            <div class="gallery-thumb">
-                <img src="${photo.src}" alt="${photo.caption}" loading="lazy" decoding="async"
-                    onerror="this.parentElement.classList.add('img-missing'); this.style.display='none';" />
-                <span class="missing-label">Додайте файл:<br>${photo.src}</span>
-            </div>
-            <span class="gallery-caption">${photo.caption}</span>
-        `;
+    <div class="gallery-thumb">
+        <img src="${photo.src}" alt="${photo.caption}" loading="${loadingAttr}" ${priorityAttr} decoding="async"
+            onerror="this.parentElement.classList.add('img-missing'); this.style.display='none';" />
+        <span class="missing-label">Додайте файл:<br>${photo.src}</span>
+    </div>
+    <span class="gallery-caption">${photo.caption}</span>
+`;
         card.addEventListener('click', () => openLightbox(index));
         galleryGrid.appendChild(card);
     });
 }
-
+// Поки користувач дивиться салюти й читає привітання, тихо підвантажуємо перші 6 фото
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        GALLERY_PHOTOS.slice(0, 6).forEach((photo) => {
+            if (photo.src.includes('photo0.webp')) return;
+            const img = new Image();
+            img.src = photo.src;
+        });
+    }, 1500);
+});
 function openGallery() {
     galleryModal.classList.add('open');
     galleryModal.setAttribute('aria-hidden', 'false');
