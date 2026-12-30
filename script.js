@@ -220,8 +220,16 @@ canvas.addEventListener('pointerdown', (e) => {
  * ========================================================= */
 let lastTime = 0;
 let autoLaunchTimer = 0;
+let isGalleryOpen = false;
 
 function animate(timestamp) {
+    // Ставимо салюти на паузу, поки відкрита галерея — прибирає фрізи при скролі
+    if (isGalleryOpen) {
+        lastTime = timestamp;
+        requestAnimationFrame(animate);
+        return;
+    }
+
     if (!lastTime) lastTime = timestamp;
     const rawDt = (timestamp - lastTime) / 16.666;
     const dt = Math.min(Math.max(rawDt, 0.25), 2.5);
@@ -348,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* =========================================================
- * 5. ФОТО ГАЛЕРЕЯ ЗА 2026 РІК (додавайте свої файли в папку photos/)
+ * 5. ФОТО ГАЛЕРЕЯ ЗА 2026 РІК (додавайте свої файли в папку images/)
  * ========================================================= */
 const GALLERY_PHOTOS = [
     { src: 'images/photo1.webp', caption: 'Трійка фото' },
@@ -404,33 +412,26 @@ function renderGallery() {
         const priorityAttr = index < 6 ? 'fetchpriority="high"' : '';
 
         card.innerHTML = `
-    <div class="gallery-thumb">
-        <img src="${photo.src}" alt="${photo.caption}" loading="${loadingAttr}" ${priorityAttr} decoding="async"
-            onerror="this.parentElement.classList.add('img-missing'); this.style.display='none';" />
-        <span class="missing-label">Додайте файл:<br>${photo.src}</span>
-    </div>
-    <span class="gallery-caption">${photo.caption}</span>
-`;
+            <div class="gallery-thumb">
+                <img src="${photo.src}" alt="${photo.caption}" loading="${loadingAttr}" ${priorityAttr} decoding="async"
+                    onerror="this.parentElement.classList.add('img-missing'); this.style.display='none';" />
+                <span class="missing-label">Додайте файл:<br>${photo.src}</span>
+            </div>
+            <span class="gallery-caption">${photo.caption}</span>
+        `;
         card.addEventListener('click', () => openLightbox(index));
         galleryGrid.appendChild(card);
     });
 }
-// Поки користувач дивиться салюти й читає привітання, тихо підвантажуємо перші 6 фото
-window.addEventListener('load', () => {
-    setTimeout(() => {
-        GALLERY_PHOTOS.slice(0, 6).forEach((photo) => {
-            if (photo.src.includes('photo0.webp')) return;
-            const img = new Image();
-            img.src = photo.src;
-        });
-    }, 1500);
-});
+
 function openGallery() {
+    isGalleryOpen = true;
     galleryModal.classList.add('open');
     galleryModal.setAttribute('aria-hidden', 'false');
 }
 
 function closeGallery() {
+    isGalleryOpen = false;
     galleryModal.classList.remove('open');
     galleryModal.setAttribute('aria-hidden', 'true');
 }
@@ -488,3 +489,14 @@ window.addEventListener('keydown', (e) => {
 });
 
 renderGallery();
+
+// Поки користувач дивиться салюти й читає привітання, тихо підвантажуємо перші 6 фото
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        GALLERY_PHOTOS.slice(0, 6).forEach((photo) => {
+            if (photo.src.includes('photo0.webp')) return;
+            const img = new Image();
+            img.src = photo.src;
+        });
+    }, 1500);
+});
