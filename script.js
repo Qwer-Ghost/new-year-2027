@@ -493,19 +493,35 @@ function startNewYearShow() {
     playEntranceAnimation();
 }
 
-function initCountdown() {
+async function getServerTimeOffset() {
+    try {
+        const res = await fetch('https://worldtimeapi.org/api/timezone/Europe/Kyiv', { cache: 'no-store' });
+        const data = await res.json();
+        const serverMs = new Date(data.datetime).getTime();
+        // Різниця між реальним часом у Києві та годинником на телефоні
+        return serverMs - Date.now();
+    } catch {
+        // Якщо API недоступне — працюємо за часом пристрою
+        return 0;
+    }
+}
+
+async function initCountdown() {
     const overlay = document.getElementById('countdown-overlay');
     const timerEl = document.getElementById('countdown-timer');
 
     preloadAllGalleryPhotos();
 
-    if (Date.now() >= TARGET_DATE || !overlay || !timerEl) {
+    const offset = await getServerTimeOffset();
+    const getRealNow = () => Date.now() + offset;
+
+    if (getRealNow() >= TARGET_DATE || !overlay || !timerEl) {
         startNewYearShow();
         return;
     }
 
     function updateTimer() {
-        const diff = TARGET_DATE - Date.now();
+        const diff = TARGET_DATE - getRealNow();
         if (diff <= 0) {
             clearInterval(timerInterval);
             startNewYearShow();
