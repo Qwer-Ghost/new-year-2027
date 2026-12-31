@@ -476,7 +476,7 @@ window.addEventListener('keydown', (e) => {
 /* =========================================================
  * 6. НОВОРІЧНИЙ ТАЙМЕР + ФОНОВЕ КЕШУВАННЯ ВСІХ ФОТО
  * ========================================================= */
-const TARGET_DATE = new Date('2026-12-31T20:02:00').getTime();
+const TARGET_DATE = new Date('2027-01-01T00:00:00').getTime();
 
 function preloadAllGalleryPhotos() {
     GALLERY_PHOTOS.forEach((photo) => {
