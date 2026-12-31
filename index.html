@@ -9,86 +9,124 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500&family=Marck+Script&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500&family=Marck+Script&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <!-- Ваші стилі -->
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="relative select-none">
 
-    <!-- Fullscreen Optimized Fireworks & Bokeh Canvas -->
-    <canvas id="fireworks-canvas"></canvas>
-    <div class="vignette"></div>
+<!-- Новорічний таймер -->
+<div id="countdown-overlay" class="countdown-overlay">
+    <div class="countdown-box">
+        <p class="countdown-subtitle">До Нового 2027 року залишилось</p>
+        <div id="countdown-timer" class="countdown-timer">00:00:00</div>
+        <p class="countdown-hint">Твоя новорічна магія готується...</p>
+    </div>
+</div>
 
-    <!-- Top Right Controls -->
-    <div class="fixed top-4 right-4 z-30 sm:top-6 sm:right-6 flex items-center gap-2">
-        <button id="gallery-btn" class="replay-btn flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm text-amber-100/95 shadow-lg" title="Фото за 2026 рік">
-            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
-            </svg>
-            <span>Галерея</span>
-        </button>
+<!-- Fullscreen Optimized Fireworks & Bokeh Canvas -->
+<canvas id="fireworks-canvas"></canvas>
+<div class="vignette"></div>
 
-        <button id="replay-btn" class="replay-btn flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm text-amber-100/95 shadow-lg" title="Почати анімацію спочатку">
-            <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-            </svg>
-            <span>Спочатку</span>
-        </button>
+<!-- Top Left Button: About -->
+<button id="about-btn" type="button" aria-label="Про сайт"
+        class="fixed top-4 left-4 z-30 sm:top-6 sm:left-6 replay-btn flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm text-amber-100/95 shadow-lg"
+        title="Як створювався цей сайт">
+    <span>Про сайт</span>
+</button>
+
+<!-- Top Right Controls -->
+<div class="fixed top-4 right-4 z-30 sm:top-6 sm:right-6 flex items-center gap-2">
+    <button id="gallery-btn" class="replay-btn flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm text-amber-100/95 shadow-lg" title="Фото за 2026 рік">
+        <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+        </svg>
+        <span>Галерея</span>
+    </button>
+
+    <button id="replay-btn" class="replay-btn flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm text-amber-100/95 shadow-lg" title="Почати анімацію спочатку">
+        <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+        </svg>
+        <span>Спочатку</span>
+    </button>
+</div>
+
+<!-- Main Centered Greeting Content -->
+<main class="relative z-10 flex flex-col items-center justify-center w-full h-full px-5 py-16 text-center pointer-events-none">
+
+    <!-- Decorative Top Sparkle Line -->
+    <div id="anim-ornament" class="reveal-hidden delay-1 flex items-center gap-3 mb-2 opacity-85">
+        <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-amber-300/70"></span>
+        <svg class="w-4 h-4 sm:w-5 sm:h-5 text-amber-200" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+        </svg>
+        <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-amber-300/70"></span>
     </div>
 
-    <!-- Main Centered Greeting Content -->
-    <main class="relative z-10 flex flex-col items-center justify-center w-full h-full px-5 py-16 text-center pointer-events-none">
-        
-        <!-- Decorative Top Sparkle Line -->
-        <div id="anim-ornament" class="reveal-hidden delay-1 flex items-center gap-3 mb-2 opacity-85">
-            <span class="h-px w-10 sm:w-16 bg-gradient-to-r from-transparent to-amber-300/70"></span>
-            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-amber-200" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
-            </svg>
-            <span class="h-px w-10 sm:w-16 bg-gradient-to-l from-transparent to-amber-300/70"></span>
-        </div>
+    <!-- Main Headline -->
+    <h1 id="anim-title" class="reveal-hidden delay-1 font-script gold-shimmer text-5xl sm:text-7xl md:text-8xl leading-tight tracking-wide px-2">
+        З Новим 2027 роком<br>моя Соломійко!
+    </h1>
 
-        <!-- Main Headline -->
-        <h1 id="anim-title" class="reveal-hidden delay-1 font-script gold-shimmer text-5xl sm:text-7xl md:text-8xl leading-tight tracking-wide px-2">
-            З Новим 2027 роком<br>моя Соломійко!
-        </h1>
-
-        <!-- Year -->
-        <div id="anim-year" class="reveal-hidden delay-2 font-serif-display year-glow text-5xl sm:text-6xl md:text-7xl font-bold tracking-[0.22em] text-amber-100 mt-1 mb-7 pl-[0.22em]">
-
-        </div>
-        <!-- Translucent Greeting Card (edit GREETING_TEXT in script.js) -->
-        <section id="anim-card" class="reveal-hidden delay-3 greeting-card pointer-events-auto rounded-2xl sm:rounded-3xl w-full max-w-xl px-6 py-6 sm:px-8 sm:py-7">
-            <p id="greeting-text" class="text-base sm:text-lg leading-relaxed text-amber-50/92 font-light whitespace-pre-line tracking-wide"></p>
-        </section>
-
-        <!-- Subtle tap hint -->
-        <p id="tap-hint" class="fixed bottom-5 left-0 right-0 text-center text-[11px] sm:text-xs text-amber-100/45 tracking-wider pointer-events-none transition-opacity duration-700">
-            Натисніть будь-де на екрані, щоб запустити салют ✨
-        </p>
-    </main>
-    <!-- Gallery Modal -->
-    <div id="gallery-modal" class="gallery-modal" aria-hidden="true">
-        <div class="gallery-dialog">
-            <div class="gallery-header">
-                <h2 class="font-script text-3xl sm:text-4xl gold-shimmer">Спогади 2026 року</h2>
-                <button id="close-gallery-btn" class="gallery-close" type="button" aria-label="Закрити">&times;</button>
-            </div>
-            <div id="gallery-grid" class="gallery-grid"></div>
-        </div>
+    <!-- Year -->
+    <div id="anim-year" class="reveal-hidden delay-2 font-serif-display year-glow text-5xl sm:text-6xl md:text-7xl font-bold tracking-[0.22em] text-amber-100 mt-1 mb-7 pl-[0.22em]">
     </div>
 
-    <!-- Fullscreen Lightbox -->
-    <div id="lightbox" class="lightbox" aria-hidden="true">
-        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Закрити">&times;</button>
-        <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Попереднє">&lsaquo;</button>
-        <figure class="lightbox-figure">
-            <img id="lightbox-img" src="" alt="">
-            <figcaption id="lightbox-caption"></figcaption>
-        </figure>
-        <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Наступне">&rsaquo;</button>
+    <!-- Translucent Greeting Card (edit GREETING_TEXT in script.js) -->
+    <section id="anim-card" class="reveal-hidden delay-3 greeting-card pointer-events-auto rounded-2xl sm:rounded-3xl w-full max-w-xl px-6 py-6 sm:px-8 sm:py-7">
+        <p id="greeting-text" class="text-base sm:text-lg leading-relaxed text-amber-50/92 font-light whitespace-pre-line tracking-wide"></p>
+    </section>
+
+    <!-- Subtle tap hint -->
+    <p id="tap-hint" class="fixed bottom-5 left-0 right-0 text-center text-[11px] sm:text-xs text-amber-100/45 tracking-wider pointer-events-none transition-opacity duration-700">
+        Натисніть будь-де на екрані, щоб запустити салют ✨
+    </p>
+</main>
+
+<!-- Gallery Modal -->
+<div id="gallery-modal" class="gallery-modal" aria-hidden="true">
+    <div class="gallery-dialog">
+        <div class="gallery-header">
+            <h2 class="font-script text-3xl sm:text-4xl gold-shimmer">Спогади 2026 року</h2>
+            <button id="close-gallery-btn" class="gallery-close" type="button" aria-label="Закрити">&times;</button>
+        </div>
+        <div id="gallery-grid" class="gallery-grid"></div>
     </div>
-    <!-- Ваша логіка та анімації -->
-    <script src="script.js?v=7"></script>
+</div>
+
+<!-- Fullscreen Lightbox -->
+<div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Закрити">&times;</button>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Попереднє">&lsaquo;</button>
+    <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Наступне">&rsaquo;</button>
+</div>
+
+<!-- Модальне вікно «Про сайт» -->
+<div id="about-modal" class="about-modal" aria-hidden="true"
+     style="position: fixed; inset: 0; z-index: 200; background: rgba(8, 9, 20, 0.88); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s ease, visibility 0.3s ease;">
+    <div style="position: relative; width: 100%; max-width: 520px; background: #0e1022; border: 1px solid rgba(255, 217, 125, 0.3); border-radius: 18px; padding: 28px 26px; color: rgba(255, 255, 255, 0.9); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);">
+        <button id="close-about-btn" type="button" aria-label="Закрити"
+                style="position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer;">&times;</button>
+        <h2 style="color: #ffd97d; font-family: 'Marck Script', cursive; font-size: 2rem; margin: 0 0 14px; padding-right: 36px;">Трішки думок коли я його створював </h2>
+        <div style="font-size: 0.95rem; line-height: 1.6;">
+            <p style="margin: 0 0 12px;">Цю листівку я написав спеціально для тебе, надіюсь тобі сподобається.</p>
+            <ul style="margin: 0 0 14px; padding-left: 18px;">
+                <li style="margin-bottom: 6px;">Галерея з минулого року моменти які я сфотографував + три фото які тобі сподобались, короткий опис фото які були у моїй галереї.</li>
+                <li style="margin-bottom: 6px;">Новорічний таймер до 00:00 2027 року, який у фоні тихо завантажив усі фото в кеш, щоб галерея відкривалась миттєво.</li>
+                <li>Салюти автоматично стають на паузу, коли ти гортаєш фото, щоб нічого не підвисало.</li>
+            </ul>
+            <p style="color: rgba(255, 243, 196, 0.6); font-size: 0.85rem; margin: 0;">З любов'ю та повагою твій володя.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Ваша логіка та анімації -->
+<script src="script.js?v=8"></script>
+
 </body>
 </html>

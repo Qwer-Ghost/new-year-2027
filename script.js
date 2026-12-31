@@ -1,25 +1,17 @@
 /* =========================================================
  * 1. ТЕКСТ ПРИВІТАННЯ
  * ========================================================= */
-const GREETING_TEXT = `Не знаю, як я тобі надіслав цей сайт, які слова писав перед цим, але знаю напевне, якщо ти це читаєш то я його все-таки надіслав. Надіюсь він тобі сподобається. Вибач за помилки. Галерея завантажується, тому читай не в поспіху.
-Вітаю тебе з новим 2027 роком, як швидко пролетів 26, багато що змінив, щось на жаль, а щось на краще. Хотів б тобі, Соломійко, подякувати, за минулий рік, за вдяки тобі він не був на стільки жахливим та болючим, ти багато мені допомогла, підтримала тоді коли я цього потребував. Скільки ми з тобою пережили і веселе, і сумне, і невдачі, і здобутки.
-Ти нарешті знайшла ту людину, з Степаном тобі дуже повезло. Дивлюся на вас та думаю, вау як це красиво й мило.
+const GREETING_TEXT = `Не знаю, як я тобі надіслав цей сайт, які слова писав перед цим, але знаю напевне, якщо ти це читаєш то я його все-таки надіслав. Надіюсь він тобі сподобається. Вибач за помилки. 
+Вітаю тебе з новим 2027 роком, як швидко пролетів 26, багато що змінив, щось на жаль, а щось на краще. Хотів б тобі, Соломійко, подякувати, за минулий рік, завдяки тобі він не був на стільки жахливим та болючим, ти багато мені допомогла, підтримала тоді коли я цього потребував. Скільки ми з тобою пережили і веселе, і сумне, і невдачі, і здобутки.
+Ти нарешті знайшла ту людину, з Степаном тобі дуже повезло. Дивлюся на вас та думаю, вау як це красиво й мило. 
 
 Хотів ще сказати, мені дуже пощастило, з тобою, я можу тобі довіритись, сказати те що думаю, хоч і деколи жалію що сказав, вибач якщо образив. Знаю що ти завжди підтримаєш. Дякую тобі Соломійко!
 
 Я знаю тобі це не дуже сподобається, але факт залишається фактом, ти мені подобаєшся більше ніж друг. Вибач за ці слова.
 
 Надіюсь 2027 рік буде кращим. 
-
-Далі про сайт якщо цікаво, тут можна впускати салют, натиснути десь на екран та за секунду він прилетить туди.
-Галерея з минулого року моменти які я сфотографував + три фото які тобі сподобались, короткий опис фото які були у моїй галереї.
-Трішки айтішного, тут я робив так щоб фото зберігалися у кеші тому при оновлені сторінки вони б мали вантажитись швидше.
-Звісно все що тут я б хотів щоб лишилося між нами, але це сайт для тебе, тому як забажаєш. `;
-
-
-
-
-
+ 
+Звісно все що тут я б хотів щоб лишилося між нами, але це сайт для тебе, тому як забажаєш.`;
 
 /* =========================================================
  * 2. НАЛАШТУВАННЯ ОПТИМІЗОВАНОГО CANVAS (60–144 FPS)
@@ -29,7 +21,6 @@ const ctx = canvas.getContext('2d', { alpha: false });
 
 let width = window.innerWidth;
 let height = window.innerHeight;
-// Обмежуємо DPR до 1.0 для максимальної швидкодії навіть при масштабі Windows 125%
 const DPR = 1.0;
 
 function resizeCanvas() {
@@ -44,19 +35,17 @@ window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
 const PALETTES = [
-    ['#ffd97d', '#fff3c4', '#f4a261'], // Gold & Champagne
-    ['#ff7597', '#ffb3c6', '#ffe5ec'], // Warm Rose
-    ['#64dfdf', '#a8f9ff', '#e0fbfc'], // Cyan
-    ['#e07be0', '#f7b2f7', '#ffe3b3'], // Magenta & Gold
-    ['#f8e4a0', '#ff9e80', '#ffffff'], // Champagne Peach
+    ['#ffd97d', '#fff3c4', '#f4a261'],
+    ['#ff7597', '#ffb3c6', '#ffe5ec'],
+    ['#64dfdf', '#a8f9ff', '#e0fbfc'],
+    ['#e07be0', '#f7b2f7', '#ffe3b3'],
+    ['#f8e4a0', '#ff9e80', '#ffffff'],
 ];
 
-// Обмеження максимальної кількості частинок для стабільного FPS
 const MAX_SPARKS = 420;
 const STAR_COUNT = 55;
 const BOKEH_COUNT = 24;
 
-// Легкі зірки на фоні
 const stars = Array.from({ length: STAR_COUNT }, () => ({
     x: Math.random() * width,
     y: Math.random() * height * 0.85,
@@ -65,7 +54,6 @@ const stars = Array.from({ length: STAR_COUNT }, () => ({
     speed: Math.random() * 0.02 + 0.008
 }));
 
-// Легкі золоті боке (без radialGradient у кожному кадрі — 2 накладені кола)
 class Bokeh {
     constructor() {
         this.reset(true);
@@ -106,7 +94,6 @@ const bokehList = Array.from({ length: BOKEH_COUNT }, () => new Bokeh());
 const rockets = [];
 const sparks = [];
 
-// Ракета салюту
 class Rocket {
     constructor(targetX, targetY) {
         this.x = targetX !== undefined ? targetX + (Math.random() - 0.5) * 50 : Math.random() * (width * 0.78) + width * 0.11;
@@ -163,7 +150,6 @@ class Rocket {
     }
 }
 
-// Іскра салюту (БЕЗ shadowBlur — легке світіння через globalCompositeOperation = 'lighter')
 class Spark {
     constructor(x, y, vx, vy, color) {
         this.x = x;
@@ -195,7 +181,6 @@ class Spark {
     draw() {
         if (this.alpha <= 0) return;
 
-        // Короткий яскравий шлейф
         ctx.globalAlpha = this.alpha * 0.6;
         ctx.strokeStyle = this.color;
         ctx.lineWidth = this.size;
@@ -204,14 +189,12 @@ class Spark {
         ctx.lineTo(this.x, this.y);
         ctx.stroke();
 
-        // Зовнішнє м'яке світіння (імітація glow без shadowBlur)
         ctx.globalAlpha = this.alpha * 0.3;
         ctx.fillStyle = this.color;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size * 2.4, 0, Math.PI * 2);
         ctx.fill();
 
-        // Яскраве ядро іскри
         ctx.globalAlpha = this.alpha;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
@@ -232,14 +215,13 @@ canvas.addEventListener('pointerdown', (e) => {
 });
 
 /* =========================================================
- * 3. ЦИКЛ АНІМАЦІЇ (незалежний від частоти монітора 60/144 Hz)
+ * 3. ЦИКЛ АНІМАЦІЇ
  * ========================================================= */
 let lastTime = 0;
 let autoLaunchTimer = 0;
 let isGalleryOpen = false;
 
 function animate(timestamp) {
-    // Ставимо салюти на паузу, поки відкрита галерея — прибирає фрізи при скролі
     if (isGalleryOpen) {
         lastTime = timestamp;
         requestAnimationFrame(animate);
@@ -251,13 +233,11 @@ function animate(timestamp) {
     const dt = Math.min(Math.max(rawDt, 0.25), 2.5);
     lastTime = timestamp;
 
-    // Напівпрозорий фон для плавного сліду (дуже легка операція)
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
     ctx.fillStyle = 'rgba(8, 9, 20, 0.24)';
     ctx.fillRect(0, 0, width, height);
 
-    // Зірки
     for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
         s.phase += s.speed * dt;
@@ -266,13 +246,11 @@ function animate(timestamp) {
         ctx.fillRect(s.x, s.y, s.size, s.size);
     }
 
-    // Боке
     for (let i = 0; i < bokehList.length; i++) {
         bokehList[i].update(dt);
         bokehList[i].draw();
     }
 
-    // Автоматичний запуск салютів
     autoLaunchTimer += dt;
     if (autoLaunchTimer > 52) {
         autoLaunchTimer = 0;
@@ -282,7 +260,6 @@ function animate(timestamp) {
         }
     }
 
-    // Ракети
     for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
         r.update(dt);
@@ -292,7 +269,6 @@ function animate(timestamp) {
         }
     }
 
-    // Іскри (один загальний режим змішування 'lighter' для всіх частинок)
     if (sparks.length > 0) {
         ctx.globalCompositeOperation = 'lighter';
         for (let i = sparks.length - 1; i >= 0; i--) {
@@ -367,14 +343,8 @@ function playEntranceAnimation() {
 
 replayBtn.addEventListener('click', playEntranceAnimation);
 
-// Стартуємо анімацію одразу, не чекаючи завантаження фотографій
-document.addEventListener('DOMContentLoaded', () => {
-    requestAnimationFrame(animate);
-    playEntranceAnimation();
-});
-
 /* =========================================================
- * 5. ФОТО ГАЛЕРЕЯ ЗА 2026 РІК (додавайте свої файли в папку images/)
+ * 5. ФОТО ГАЛЕРЕЯ ЗА 2026 РІК
  * ========================================================= */
 const GALLERY_PHOTOS = [
     { src: 'images/photo1.webp', caption: 'Трійка фото' },
@@ -503,15 +473,88 @@ window.addEventListener('keydown', (e) => {
     }
 });
 
-renderGallery();
+/* =========================================================
+ * 6. НОВОРІЧНИЙ ТАЙМЕР + ФОНОВЕ КЕШУВАННЯ ВСІХ ФОТО
+ * ========================================================= */
+const TARGET_DATE = new Date('2026-12-31T20:02:00').getTime();
 
-// Поки користувач дивиться салюти й читає привітання, тихо підвантажуємо перші 6 фото
-window.addEventListener('load', () => {
-    setTimeout(() => {
-        GALLERY_PHOTOS.slice(0, 6).forEach((photo) => {
-            if (photo.src.includes('photo0.webp')) return;
-            const img = new Image();
-            img.src = photo.src;
-        });
-    }, 1500);
-});
+function preloadAllGalleryPhotos() {
+    GALLERY_PHOTOS.forEach((photo) => {
+        if (photo.src.includes('photo0.webp')) return;
+        const img = new Image();
+        img.src = photo.src;
+    });
+}
+
+function startNewYearShow() {
+    const overlay = document.getElementById('countdown-overlay');
+    if (overlay) overlay.classList.add('hidden');
+    requestAnimationFrame(animate);
+    playEntranceAnimation();
+}
+
+function initCountdown() {
+    const overlay = document.getElementById('countdown-overlay');
+    const timerEl = document.getElementById('countdown-timer');
+
+    preloadAllGalleryPhotos();
+
+    if (Date.now() >= TARGET_DATE || !overlay || !timerEl) {
+        startNewYearShow();
+        return;
+    }
+
+    function updateTimer() {
+        const diff = TARGET_DATE - Date.now();
+        if (diff <= 0) {
+            clearInterval(timerInterval);
+            startNewYearShow();
+            return;
+        }
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        const pad = (n) => String(n).padStart(2, '0');
+        timerEl.textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+    }
+
+    updateTimer();
+    const timerInterval = setInterval(updateTimer, 1000);
+}
+
+renderGallery();
+document.addEventListener('DOMContentLoaded', initCountdown);
+const aboutBtn = document.getElementById('about-btn');
+const aboutModal = document.getElementById('about-modal');
+const closeAboutBtn = document.getElementById('close-about-btn');
+
+function openAbout() {
+    isGalleryOpen = true;
+    aboutModal.style.opacity = '1';
+    aboutModal.style.visibility = 'visible';
+    aboutModal.style.pointerEvents = 'auto';
+    aboutModal.setAttribute('aria-hidden', 'false');
+}
+
+function closeAbout() {
+    isGalleryOpen = false;
+    aboutModal.style.opacity = '0';
+    aboutModal.style.visibility = 'hidden';
+    aboutModal.style.pointerEvents = 'none';
+    aboutModal.setAttribute('aria-hidden', 'true');
+}
+
+if (aboutBtn && aboutModal && closeAboutBtn) {
+    aboutBtn.addEventListener('click', openAbout);
+    closeAboutBtn.addEventListener('click', closeAbout);
+    aboutModal.addEventListener('click', (e) => {
+        if (e.target === aboutModal) closeAbout();
+    });
+    window.addEventListener('keydown', (e) => {
+        if (aboutModal.style.visibility === 'visible' && e.key === 'Escape') {
+            closeAbout();
+        }
+    });
+}
